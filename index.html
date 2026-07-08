@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read One A Day</title>
+<meta name="description" content="A daily book pulled from Silvia's own library. One card, one story, one stamp at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@500;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="drawer-rail" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="wordmark">Read One A Day</h1>
+    <p class="tagline">Books from Silvia's own shelves.</p>
+  </div>
+  <div class="header-controls">
+    <button id="browseBtn" class="ghost-btn">Pick a Book</button>
+    <button id="historyBtn" class="ghost-btn" aria-haspopup="dialog">The Archive</button>
+    <button id="themeToggle" class="ghost-btn" aria-label="Toggle light and dark mode">
+      <span class="theme-icon">&#9789;</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="card-stage" aria-live="polite">
+
+    <article id="libraryCard" class="library-card">
+
+      <div class="pocket-flap">
+        <div class="pocket-label" id="editionLabel">Entry No. —</div>
+        <div id="stampMount" class="stamp-mount"></div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="card-loading" id="loadingState">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p>Pulling today's card&hellip;</p>
+        </div>
+
+        <div class="card-content" id="cardContent" hidden>
+
+          <div class="cover-and-meta">
+            <div class="cover-wrap">
+              <img id="coverImg" class="cover-img" alt="" />
+              <div id="coverFallback" class="cover-fallback" hidden>No photo on file</div>
+              <p class="cover-caption" id="coverCaption" hidden>Cover art via Google Books / Open Library</p>
+            </div>
+
+            <div class="meta-block">
+              <p class="catalog-number" id="catalogNumber">REF. NO. ——</p>
+              <h2 class="book-title" id="bookTitle">&nbsp;</h2>
+              <p class="book-author" id="bookAuthor">&nbsp;</p>
+
+              <dl class="ledger">
+                <div class="ledger-row">
+                  <dt>First read</dt>
+                  <dd id="metaDateRead">—</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Published</dt>
+                  <dd id="metaPublished">—</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Pages</dt>
+                  <dd id="metaPages">—</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Silvia's rating</dt>
+                  <dd id="metaRating">—</dd>
+                </div>
+              </dl>
+
+              <div class="action-row">
+                <a id="goodreadsBtn" class="solid-btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Open in Goodreads &rarr;</a>
+                <a id="googleBooksLink" class="text-link" href="#" target="_blank" rel="noopener">More on Google Books &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="facts-section">
+            <h3 class="section-label">In brief</h3>
+            <div id="factsBody" class="facts-body">
+              <p class="facts-loading">Consulting the reference desk&hellip;</p>
+            </div>
+            <p class="facts-disclaimer">Facts are AI-generated and may contain errors — always double check anything that matters.</p>
+          </div>
+
+          <div class="teaser-section">
+            <h3 class="section-label" id="teaserLabel">A line worth sitting with</h3>
+            <blockquote id="teaserBody" class="teaser-body">&nbsp;</blockquote>
+            <p class="teaser-disclaimer" id="teaserDisclaimer">An AI-generated impression of the book's spirit &mdash; not a verbatim quote.</p>
+          </div>
+
+          <div class="reaction-section">
+            <p class="reaction-prompt">Does this one ring a bell?</p>
+            <div class="reaction-buttons">
+              <button id="rememberBtn" class="reaction-btn remember">I remember this one</button>
+              <button id="forgotBtn" class="reaction-btn forgot">Totally forgot</button>
+            </div>
+            <p id="reactionNote" class="reaction-note" hidden></p>
+          </div>
+
+        </div>
+      </div>
+    </article>
+
+    <div class="stage-controls">
+      <button id="randomizeBtn" class="ghost-btn">Shuffle the drawer <span id="randomizeCount" class="badge">3 left</span></button>
+      <button id="tomorrowBtn" class="ghost-btn">Peek at tomorrow</button>
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>1,164 stories in the archive. New edition every day.</p>
+</footer>
+
+<div id="historyModal" class="modal-overlay" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-header">
+      <h2 id="historyTitle">The Archive</h2>
+      <button id="closeHistoryBtn" class="icon-btn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-stats" id="modalStats"></div>
+    <div class="modal-list" id="modalList"></div>
+    <div class="modal-footer">
+      <button id="clearHistoryBtn" class="text-danger-btn">Clear history</button>
+    </div>
+  </div>
+</div>
+
+<div id="browseModal" class="modal-overlay" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="browseTitle">
+    <div class="modal-header">
+      <h2 id="browseTitle">Pick a Book</h2>
+      <button id="closeBrowseBtn" class="icon-btn" aria-label="Close">&times;</button>
+    </div>
+    <div style="padding: 16px 24px 0;">
+      <input id="browseSearchInput" type="text" placeholder="Search by title or author&hellip;"
+        style="width:100%; box-sizing:border-box; font-family: var(--font-body); font-size:15px; padding:10px 12px; border:1px solid var(--ink); background: var(--paper); color: var(--ink);" />
+    </div>
+    <div class="modal-list" id="browseResults">
+      <p class="modal-empty">Start typing a title or author.</p>
+    </div>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
